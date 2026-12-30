@@ -2,7 +2,6 @@
 
 Autonomous Mobile Robotics Simulation Framework
 
-AVA-ROBOTICS extends AVA-NAV into a closed-loop robotic navigation system, integrating path planning, virtual LiDAR, occupancy mapping, differential-drive kinematics, PID control, and dynamic obstacle avoidance within a 2D environment.
 AVA-ROBOTICS extends [AVA-NAV](https://github.com/AlphaVonAntraxia/AVA-NAV) into a closed-loop robotic navigation system, integrating path planning, virtual LiDAR, occupancy mapping, differential-drive kinematics, PID control, and dynamic obstacle avoidance within a 2D environment.
 
 ![Simulator screenshot showing a dynamic-obstacle replan](docs/simulator.png)
@@ -13,7 +12,7 @@ The framework has been tested with Python 3.12 and Python 3.14. Python 3.14 is r
 
 ```powershell
 cd "$HOME\Downloads\AVA-ROBOTICS-v0.6\AVA-ROBOTICS"
-py -3.14 -m venv .venv
+py -3.14 -m venv 
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
