@@ -1,0 +1,20 @@
+test_blocked_timeout (test_robotics.IntegrationTests.test_blocked_timeout) ... ok
+test_dynamic_replan (test_robotics.IntegrationTests.test_dynamic_replan) ... ok
+test_open_mission (test_robotics.IntegrationTests.test_open_mission) ... ok
+test_reproducible_non_timing_metrics (test_robotics.IntegrationTests.test_reproducible_non_timing_metrics) ... ok
+test_arc (test_robotics.PhysicsTests.test_arc) ... ok
+test_pid_limits_and_reset (test_robotics.PhysicsTests.test_pid_limits_and_reset) ... ok
+test_straight (test_robotics.PhysicsTests.test_straight) ... ok
+test_turn (test_robotics.PhysicsTests.test_turn) ... ok
+test_wheel_limits (test_robotics.PhysicsTests.test_wheel_limits) ... ok
+test_matching_cost (test_robotics.PlannerTests.test_matching_cost) ... ok
+test_no_path (test_robotics.PlannerTests.test_no_path) ... ok
+test_collision_geometry (test_robotics.SensorTests.test_collision_geometry) ... ok
+test_dynamic_observation_refresh (test_robotics.SensorTests.test_dynamic_observation_refresh) ... ok
+test_occlusion (test_robotics.SensorTests.test_occlusion) ... ok
+test_seed_world (test_robotics.SensorTests.test_seed_world) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.779s
+
+OK

@@ -1,0 +1,7 @@
+scenario,algorithm,runs,successes,success_pct,collisions,timeouts,mean_success_time_s,mean_success_distance_m,mean_expanded,mean_replans,mean_dynamic_replans,mean_coverage_pct,mean_planning_ms
+open,astar,10,10,100,0,0,26.0,31.915,280,0,0,61.65,0.9133
+open,dijkstra,10,10,100,0,0,26.0,31.915,348,0,0,61.65,0.851
+static,astar,10,10,100,0,0,27.83,31.942,618,2,0,67.53,1.9073
+static,dijkstra,10,10,100,0,0,27.83,31.942,1019.1,2,0,67.53,2.2197
+dynamic,astar,10,8,80.0,2,0,31.969,33.09,938.2,3.9,1.5,60.34,1.6248
+dynamic,dijkstra,10,8,80.0,2,0,30.962,32.903,1594.1,3.8,1.3,60.34,2.1208
