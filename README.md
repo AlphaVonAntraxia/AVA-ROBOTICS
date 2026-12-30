@@ -1,24 +1,25 @@
-﻿# AVA-ROBOTICS v0.6
+# AVA-ROBOTICS v0.6
 
-**Autonomous mobile robotics simulation â€” perception, planning and control.**
+Autonomous Mobile Robotics Simulation Framework
 
-AVA-ROBOTICS extends [AVA-NAV](https://github.com/AlphaVonAntraxia/AVA-NAV) from discrete path planning into a closed-loop virtual robot. It combines the original A* and Dijkstra planner, simulated 360Â° LiDAR, incremental mapping, differential-drive kinematics, PID waypoint tracking and reactive replanning in a 2D environment. No electronics, hardware, ROS installation or GPU is required.
+AVA-ROBOTICS extends AVA-NAV into a closed-loop robotic navigation system, integrating path planning, virtual LiDAR, occupancy mapping, differential-drive kinematics, PID control, and dynamic obstacle avoidance within a 2D environment.
+AVA-ROBOTICS extends [AVA-NAV](https://github.com/AlphaVonAntraxia/AVA-NAV) into a closed-loop robotic navigation system, integrating path planning, virtual LiDAR, occupancy mapping, differential-drive kinematics, PID control, and dynamic obstacle avoidance within a 2D environment.
 
 ![Simulator screenshot showing a dynamic-obstacle replan](docs/simulator.png)
 
 ## Quick start (Windows PowerShell)
 
-Use Python 3.12 (the tested version); Python 3.13 may also work but has not been tested. Extract this ZIP into a new directory, not into AVA-NAV.
+The framework has been tested with Python 3.12 and Python 3.14. Python 3.14 is recommended for reproducing the Windows11 benchmark environment.
 
 ```powershell
 cd "$HOME\Downloads\AVA-ROBOTICS-v0.6\AVA-ROBOTICS"
-py -3.12 -m venv .venv
+py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
 ```
 
-Adjust the first path to the extracted folder containing `main.py`. If `py -3.12` fails, install Python 3.12 from python.org or use an existing compatible Python installation. These commands avoid PowerShell activation-policy issues. Keep the existing AVA-NAV directory and Git repository separate.
+Adjust the first path to the extracted folder containing `main.py`. If `py -3.14` fails, install Python 3.14 from python.org or use an existing compatible Python installation. These commands avoid PowerShell activation-policy issues. Keep the existing AVA-NAV directory and Git repository separate.
 
 ### Controls
 
@@ -31,7 +32,7 @@ Adjust the first path to the extracted folder containing `main.py`. If `py -3.12
 | 1 / 2 / 3 | Open / static / dynamic scenario |
 | L | Toggle LiDAR rays |
 | M | Toggle undiscovered static obstacles (debug overlay) |
-| F | Cycle 1Ã— / 2Ã— / 4Ã— speed |
+| F | Cycle 1× / 2× / 4× speed |
 | Esc | Quit |
 
 Dark cells are unknown, blue-gray cells are observed free space, gray blocks are mapped walls. Green is the remaining planned route, cyan is actual travel, red is the actual moving obstacle (for visualization only), and gold outlines are currently sensed moving blocks.
@@ -55,7 +56,7 @@ flowchart TD
 | Module | Function |
 |---|---|
 | `ava_robotics/planner.py` | Unmodified, MIT-licensed AVA-NAV planner |
-| `ava_robotics/world.py` | Seeded 22Ã—16 m grid, discrete moving obstacles, circle-square overlap |
+| `ava_robotics/world.py` | Seeded 22 × 16 m grid, discrete moving obstacles, circle-square overlap |
 | `ava_robotics/perception.py` | Ideal 96-ray LiDAR, 5 m range, static/free/current dynamic occupancy |
 | `ava_robotics/physics.py` | Exact constant-wheel-velocity differential-drive arcs, PID heading control |
 | `ava_robotics/simulation.py` | 20 Hz simulation, 5 Hz scans, waypoint following and replanning |
@@ -99,11 +100,18 @@ Generate new benchmark data and graphs:
 .\.venv\Scripts\python.exe generate_graphs.py
 ```
 
-The delivered files were generated on Python 3.12.16, pygame-ce 2.5.9. All 15 tests passed. A headless Pygame smoke test rendered 100 steps and saved the screenshot above. The interactive Windows GUI, all 15 automated tests, and all 60 benchmark missions were independently reproduced on Windows 11 using Python 3.14.
+## Experimental Validation
+
+The framework was tested using Python 3.14.11 and
+Pygame CE 2.5.9 on Windows 11.
+
+All 15 automated tests passed successfully, and 60 benchmark
+missions were executed to evaluate navigation performance,
+planning efficiency, and dynamic obstacle replanning.
 
 ### Baseline benchmark (60 missions)
 
-10 seeds (42â€“51) Ã— 3 scenario types Ã— 2 planners. Each planner receives the same seed and world scenario. Open maps are identical across seeds; their runs check baseline repeatability rather than independent map diversity. Static and dynamic maps vary by seed. Success is goal reached without a collision before timeout. Expanded nodes, coverage and replans are averaged over all missions, including failures; completion time and distance use successful runs only.
+10 seeds (42—51) × 3 scenario types × 2 planners. Each planner receives the same seed and world scenario. Open maps are identical across seeds; their runs check baseline repeatability rather than independent map diversity. Static and dynamic maps vary by seed. Success is goal reached without a collision before timeout. Expanded nodes, coverage and replans are averaged over all missions, including failures; completion time and distance use successful runs only.
 
 | Scenario | A* success | Dijkstra success | A* mean expanded | Dijkstra mean expanded |
 |---|---:|---:|---:|---:|
@@ -124,7 +132,7 @@ Raw results: [benchmark_runs.csv](results/benchmark_runs.csv) and [benchmark_sum
 
 ## Scope and limitations
 
-This is an educational, AI-assisted simulation prototype, not a hardware-tested autonomous robot or a safety-certified controller.
+AVA-ROBOTICS v0.6 is a simulation-based prototype designed to investigate autonomous navigation, perception, and feedback control under controlled virtual conditions. Physical hardware validation remains outside the current scope.
 
 - Perfect pose and ideal range sensing; no odometry drift, sensor noise, SLAM or probabilistic localization.
 - Dynamic obstacle classification is supplied by the idealized virtual sensor; real LiDAR does not inherently classify moving objects.
@@ -136,13 +144,15 @@ This is an educational, AI-assisted simulation prototype, not a hardware-tested 
 
 ### Roadmap
 
-- v0.1â€“v0.6: environment, planning, control, perception, dynamic replanning, evaluation (implemented).
+- v0.1—0.6: environment, planning, control, perception, dynamic replanning, evaluation (implemented).
 - v0.7: noisy sensing, motion uncertainty, improved occupancy confidence.
 - v0.8: odometry and localization.
 - v0.9: predictive avoidance, exploration, improved local planning.
 - v1.0: broader scenario coverage and end-to-end validation.
 
-## Provenance
+## Development & Attribution
 
-The existing AVA-NAV repository is preserved. Its planner was copied unchanged from `main/planner.py` at blob SHA `77cc54fb36832bb42a73af683321f5b3fa4e9c15`, with the original MIT license. The new modules are an AI-assisted extension prepared for Aryan Sahani to review, run, modify and learn from. No new repository has been published automatically. Keep descriptions of personal contribution accurate when using this work in applications.
+AVA-ROBOTICS builds upon the path-planning implementation from AVA-NAV, extending it into an integrated mobile robotics simulation framework through AI-assisted development, experimentation, testing, and iterative refinement.
+
+The original AVA-NAV planner is retained under its MIT license.
 
