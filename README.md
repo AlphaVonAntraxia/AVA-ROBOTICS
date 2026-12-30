@@ -8,11 +8,11 @@ AVA-ROBOTICS extends [AVA-NAV](https://github.com/AlphaVonAntraxia/AVA-NAV) into
 
 ## Quick start (Windows PowerShell)
 
-The framework has been tested with Python 3.12 and Python 3.14. Python 3.14 is recommended for reproducing the Windows11 benchmark environment.
+The framework has been tested with Python 3.12 and Python 3.14. Python 3.14 is recommended for reproducing the Windows 11 benchmark environment.
 
 ```powershell
 cd "$HOME\Downloads\AVA-ROBOTICS-v0.6\AVA-ROBOTICS"
-py -3.14 -m venv 
+py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
@@ -110,7 +110,7 @@ planning efficiency, and dynamic obstacle replanning.
 
 ### Baseline benchmark (60 missions)
 
-10 seeds (42—51) × 3 scenario types × 2 planners. Each planner receives the same seed and world scenario. Open maps are identical across seeds; their runs check baseline repeatability rather than independent map diversity. Static and dynamic maps vary by seed. Success is goal reached without a collision before timeout. Expanded nodes, coverage and replans are averaged over all missions, including failures; completion time and distance use successful runs only.
+10 seeds (42-51) × 3 scenario types × 2 planners. Each planner receives the same seed and world scenario. Open maps are identical across seeds; their runs check baseline repeatability rather than independent map diversity. Static and dynamic maps vary by seed. Success is goal reached without a collision before timeout. Expanded nodes, coverage and replans are averaged over all missions, including failures; completion time and distance use successful runs only.
 
 | Scenario | A* success | Dijkstra success | A* mean expanded | Dijkstra mean expanded |
 |---|---:|---:|---:|---:|
@@ -143,7 +143,7 @@ AVA-ROBOTICS v0.6 is a simulation-based prototype designed to investigate autono
 
 ### Roadmap
 
-- v0.1—0.6: environment, planning, control, perception, dynamic replanning, evaluation (implemented).
+- v0.1-0.6: environment, planning, control, perception, dynamic replanning, evaluation (implemented).
 - v0.7: noisy sensing, motion uncertainty, improved occupancy confidence.
 - v0.8: odometry and localization.
 - v0.9: predictive avoidance, exploration, improved local planning.
